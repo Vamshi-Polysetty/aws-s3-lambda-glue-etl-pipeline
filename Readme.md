@@ -42,19 +42,24 @@ Programming: Python, PySpark
 Data Format: JSON → CSV
 
 ---
+```
+## 📂 Repository Structure  
 
-📂 Repository Structure
 aws-s3-lambda-glue-pipeline/
-│── README.md                   # Project Documentation
+│── README.md # Project documentation
+│
 │── lambda_function/
-│   └── lambda_handler.py       # AWS Lambda function code
+│ └── lambda_handler.py # AWS Lambda function code
+│
 │── glue_job/
-│   └── glue_etl_job.py         # Glue ETL PySpark script
+│ └── glue_etl_job.py # Glue ETL PySpark script
+│
 │── input_data/
-|   └── b.json     # Example nested JSON input
+│ └── b.json # Example nested JSON input
+│
 │── output/
-|   └── b.csv      # Example flattened CSV output
-
+│ └── b.csv # Example flattened CSV output
+```
 ---
 
 # 📜 Lambda Function
@@ -81,40 +86,27 @@ Writes the transformed data as a CSV file into Destination S3 bucket.
 
 ---
 
-# 🔧 Setup Instructions
+# 🔧 Setup Instructions  
 
-Create S3 Buckets
+1. **Create S3 Buckets**  
+   - `source-bucket-name` → for input JSON files  
+   - `destination-bucket-name` → for flattened CSV output  
 
-source-bucket-name → for input JSON files.
+2. **Create IAM Roles**  
+   - **Lambda Role** → Full access to S3, Glue, CloudWatch  
+   - **Glue Role** → Access to S3 and CloudWatch  
 
-destination-bucket-name → for flattened CSV output.
+3. **Deploy Lambda Function**  
+   - Upload `lambda_handler.py`  
+   - Attach the Lambda IAM role  
+   - Configure S3 bucket event trigger (PUT event)  
 
-Create IAM Roles
+4. **Create Glue Job**  
+   - Upload `glue_etl_job.py`  
+   - Attach the Glue IAM role  
+   - Set Job Parameters (`--VAL1` for file name, `--VAL2` for bucket name)  
 
-Lambda Role → Full access to S3, Glue, CloudWatch.
-
-Glue Role → Access to S3 and CloudWatch.
-
-Deploy Lambda Function
-
-Upload lambda_handler.py.
-
-Attach the Lambda IAM role.
-
-Configure S3 bucket event trigger (PUT event).
-
-Create Glue Job
-
-Upload glue_etl_job.py.
-
-Attach the Glue IAM role.
-
-Set Job Parameters (--VAL1 for file name, --VAL2 for bucket name).
-
-Run the Pipeline
-
-Upload a JSON file into the Source S3 bucket.
-
-Lambda triggers → Glue ETL job runs.
-
-Flattened CSV is stored in the Destination S3 bucket.
+5. **Run the Pipeline**  
+   - Upload a JSON file into the **Source S3 bucket**  
+   - **Lambda** triggers → Glue ETL job runs  
+   - Flattened CSV is stored in the **Destination S3 bucket**  
